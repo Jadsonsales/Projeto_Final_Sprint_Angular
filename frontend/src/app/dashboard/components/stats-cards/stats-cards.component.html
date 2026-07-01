@@ -1,0 +1,31 @@
+<div class="row mb-4" *ngIf="vehicle">
+  <div class="col-md-4 mb-3 mb-md-0">
+    <div class="card text-center shadow-sm h-100">
+      <div class="card-body">
+        <h6 class="text-muted">Total de Vendas</h6>
+        <p class="display-6 mb-0">{{ vehicle.volumetotal }}</p>
+        <small class="text-muted">unid.</small>
+      </div>
+    </div>
+  </div>
+
+  <div class="col-md-4 mb-3 mb-md-0">
+    <div class="card text-center shadow-sm h-100">
+      <div class="card-body">
+        <h6 class="text-muted">Conectados</h6>
+        <p class="display-6 mb-0">{{ vehicle.connected }}</p>
+        <small class="text-muted">unid.</small>
+      </div>
+    </div>
+  </div>
+
+  <div class="col-md-4">
+    <div class="card text-center shadow-sm h-100">
+      <div class="card-body">
+        <h6 class="text-muted">Update Software</h6>
+        <p class="display-6 mb-0">{{ vehicle.softwareUpdates }}</p>
+        <small class="text-muted">unid.</small>
+      </div>
+    </div>
+  </div>
+</div>

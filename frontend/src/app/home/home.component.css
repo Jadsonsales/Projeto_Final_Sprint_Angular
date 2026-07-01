@@ -1,0 +1,47 @@
+.home-page {
+  min-height: 100vh;
+  background-image: url('/assets/img/mustang.png');
+  background-size: cover;
+  background-position: center;
+}
+
+/* Modificado para suportar o efeito collapse do Bootstrap */
+.sidebar {
+  min-height: calc(100vh - 56px);
+  padding: 1rem 0;
+  transition: width 0.35s ease;
+  overflow: hidden;
+}
+
+/* Garante que o menu hambúrguer suma em telas grandes se desejado, ou ajuste o breakpoint */
+@media (max-width: 767.98px) {
+  .sidebar {
+    position: absolute;
+    z-index: 1030;
+    box-shadow: 2px 0 5px rgba(0,0,0,0.1);
+  }
+}
+
+.sidebar-link {
+  display: block;
+  padding: 0.5rem 1rem;
+  color: #333;
+  text-decoration: none;
+}
+
+.sidebar-link.active, .sidebar-link:hover {
+  background-color: #1b357e;
+  color: #fff;
+}
+
+.home-content {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  padding: 2rem;
+}
+
+.welcome-card {
+  max-width: 360px;
+  background-color: rgba(255, 255, 255, 0.92);
+}

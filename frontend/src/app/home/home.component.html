@@ -1,0 +1,37 @@
+<div class="home-page">
+  <nav class="navbar navbar-expand-md navbar-dark bg-dark px-3 d-flex justify-content-between">
+    <div class="d-flex align-items-center">
+      <!-- Botão Hambúrguer -->
+      <button class="navbar-toggler me-2" type="button" data-bs-toggle="collapse" data-bs-target="#sidebarMenu" aria-controls="sidebarMenu" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      
+      <span class="navbar-brand d-flex align-items-center">
+        <img src="assets/img/ford.png" alt="Ford" height="28" class="me-2" /> 
+        Sistema de dados FORD
+      </span>
+    </div>
+    
+    <button class="btn btn-outline-light btn-sm" (click)="logout()">Sair</button>
+  </nav>
+
+  <div class="d-flex position-relative">
+    <!-- Sidebar com comportamento colapsável -->
+    <aside class="sidebar bg-light collapse collapse-horizontal show" id="sidebarMenu">
+      <div style="width: 180px;">
+        <a routerLink="/home" class="sidebar-link active">Home</a>
+        <a routerLink="/dashboard" class="sidebar-link">Dashboard</a>
+      </div>
+    </aside>
+
+    <main class="home-content">
+      <div class="welcome-card card shadow">
+        <div class="card-body">
+          <h5 class="card-title">Sistema de dados FORD</h5>
+          <p class="card-text" *ngIf="usuario">Seja bem-vindo(a), {{ usuario.nome }}!</p>
+          <a routerLink="/dashboard" class="btn btn-success btn-sm">Ir para o Dashboard</a>
+        </div>
+      </div>
+    </main>
+  </div>
+</div>

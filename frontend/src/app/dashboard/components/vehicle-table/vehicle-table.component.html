@@ -1,0 +1,50 @@
+<div class="card shadow-sm">
+  <div class="card-body">
+    <div class="d-flex justify-content-between align-items-center mb-3 flex-wrap gap-2">
+      <h6 class="mb-0">Dados dos Veículos</h6>
+      <input
+        type="text"
+        class="form-control w-auto"
+        placeholder="Buscar por código (VIN)..."
+        [(ngModel)]="vinSearch"
+        (ngModelChange)="onSearchChange($event)"
+      />
+    </div>
+
+    <div class="table-responsive">
+      <table class="table table-sm table-hover align-middle">
+        <thead>
+          <tr>
+            <th>Código - Vin</th>
+            <th>Odômetro</th>
+            <th>Nível de Combustível</th>
+            <th>Status</th>
+            <th>Lat.</th>
+            <th>Long.</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let item of filteredData">
+            <td>{{ item.vin }}</td>
+            <td>{{ item.odometro }} Km</td>
+            <td>{{ item.nivelCombustivel }} %</td>
+            <td>
+              <span
+                class="badge"
+                [ngClass]="item.status === 'on' ? 'bg-success' : 'bg-secondary'"
+              >
+                {{ item.status }}
+              </span>
+            </td>
+            <td>{{ item.lat }}</td>
+            <td>{{ item.long }}</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <p *ngIf="!filteredData.length" class="text-muted text-center my-3">
+        Nenhum veículo encontrado para o código informado.
+      </p>
+    </div>
+  </div>
+</div>

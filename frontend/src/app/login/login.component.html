@@ -1,0 +1,45 @@
+<div class="login-page d-flex">
+  <div class="login-banner d-none d-md-flex">
+    <img src="assets/img/ranger.png" alt="Ford Ranger" class="login-banner-img" />
+  </div>
+
+  <div class="login-form-container d-flex flex-column justify-content-center align-items-center">
+    <img src="assets/img/ford.png" alt="Ford" class="login-logo mb-4" />
+    <h3 class="mb-4 text-success">Boas-vindas</h3>
+
+    <form [formGroup]="loginForm" (ngSubmit)="onSubmit()" class="login-form">
+      <div class="mb-3">
+        <label class="form-label">Usuário</label>
+        <input
+          type="text"
+          class="form-control"
+          formControlName="nome"
+          placeholder="Insira seu usuário"
+        />
+      </div>
+
+      <div class="mb-3">
+        <label class="form-label">Senha</label>
+        <input
+          type="password"
+          class="form-control"
+          formControlName="senha"
+          placeholder="Insira sua senha"
+        />
+      </div>
+
+      <div class="form-check form-switch mb-3">
+        <input class="form-check-input" type="checkbox" formControlName="lembrar" id="lembrar" />
+        <label class="form-check-label" for="lembrar">Logar automaticamente</label>
+      </div>
+
+      <div *ngIf="loginError" class="alert alert-danger py-2">
+        Usuário ou senha inválidos.
+      </div>
+
+      <button type="submit" class="btn btn-secondary w-100" [disabled]="loading">
+        {{ loading ? 'Entrando...' : 'Entrar' }}
+      </button>
+    </form>
+  </div>
+</div>

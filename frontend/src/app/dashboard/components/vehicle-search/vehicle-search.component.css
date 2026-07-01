@@ -1,0 +1,12 @@
+.suggestion-list {
+  position: absolute;
+  z-index: 10;
+  width: 100%;
+  max-height: 200px;
+  overflow-y: auto;
+}
+
+.vehicle-image {
+  max-height: 220px;
+  max-width: 100%;
+}

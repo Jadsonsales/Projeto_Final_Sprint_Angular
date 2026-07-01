@@ -1,0 +1,40 @@
+<div class="card shadow-sm mb-4">
+  <div class="card-body">
+    <div class="row align-items-center">
+      <div class="col-md-4">
+        <label class="form-label fw-semibold">Veículo</label>
+        <div class="position-relative">
+          <input
+            type="text"
+            class="form-control"
+            [formControl]="searchControl"
+            (focus)="onFocus()"
+            (blur)="onBlur()"
+            placeholder="Buscar modelo..."
+          />
+          <ul
+            class="suggestion-list list-group"
+            *ngIf="showSuggestions && filteredVehicles.length"
+          >
+            <li
+              *ngFor="let vehicle of filteredVehicles"
+              class="list-group-item list-group-item-action"
+              (mousedown)="selectVehicle(vehicle)"
+            >
+              {{ vehicle.vehicle }}
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="col-md-8 text-center">
+        <img
+          *ngIf="selectedImage"
+          [src]="selectedImage"
+          [alt]="selectedVehicleName$ | async"
+          class="vehicle-image"
+        />
+      </div>
+    </div>
+  </div>
+</div>

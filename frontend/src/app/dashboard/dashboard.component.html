@@ -1,0 +1,23 @@
+<div class="dashboard-page">
+  <nav class="navbar navbar-dark bg-dark px-3 d-flex justify-content-between">
+    <span class="navbar-brand d-flex align-items-center">
+      <img src="assets/img/ford.png" alt="Ford" height="28" class="me-2" />
+      Dashboard FORD
+    </span>
+    <div>
+      <a routerLink="/home" class="btn btn-outline-light btn-sm me-2">Home</a>
+      <button class="btn btn-outline-light btn-sm" (click)="logout()">Sair</button>
+    </div>
+  </nav>
+
+  <div class="container-fluid py-4">
+    <!-- Busca por modelo + imagem do veículo -->
+    <app-vehicle-search></app-vehicle-search>
+
+    <!-- Cards de vendas, conectados e software atualizado -->
+    <app-stats-cards></app-stats-cards>
+
+    <!-- Tabela com busca por código (VIN) -->
+    <app-vehicle-table></app-vehicle-table>
+  </div>
+</div>
